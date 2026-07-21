@@ -1,0 +1,331 @@
+
+{% load static %}
+
+
+{% block extra_css %}
+
+<link 
+    rel="stylesheet"
+    href="{% static 'css/portafolio-full.css' %}"
+>
+
+{% endblock %}
+
+
+
+{% block content %}
+
+
+<div class="portfolio-page">
+
+
+    <section class="portfolio-section">
+
+
+        <div class="portfolio-header">
+
+            <span>NUESTRO</span>
+
+            <h2>PORTAFOLIO</h2>
+
+            <p>
+                Todos nuestros proyectos.
+            </p>
+
+        </div>
+
+
+
+        <div class="portfolio-grid">
+
+
+            {% for proyecto in proyectos %}
+
+
+            <div
+                class="portfolio-card"
+                data-file="{{ proyecto.archivo.url }}"
+                data-type="{% if proyecto.archivo.url|lower|slice:'-4:' == '.mp4' or proyecto.archivo.url|lower|slice:'-5:' == '.webm' or proyecto.archivo.url|lower|slice:'-4:' == '.ogg' %}video{% else %}image{% endif %}"
+            >
+
+
+                {% if proyecto.archivo.url|lower|slice:'-4:' == '.mp4' or proyecto.archivo.url|lower|slice:'-5:' == '.webm' or proyecto.archivo.url|lower|slice:'-4:' == '.ogg' %}
+
+
+                    <video autoplay muted loop playsinline>
+
+                        <source src="{{ proyecto.archivo.url }}">
+
+                    </video>
+
+
+                {% else %}
+
+
+                    <img
+                        src="{{ proyecto.archivo.url }}"
+                        alt="{{ proyecto.titulo }}"
+                    >
+
+
+                {% endif %}
+
+
+
+                <div class="overlay"></div>
+
+
+
+                <div class="portfolio-content">
+
+
+                    <span>
+
+                        {{ proyecto.categoria }}
+
+                    </span>
+
+
+
+                    <div class="bottom-content">
+
+
+                        <h3>
+
+                            {{ proyecto.titulo }}
+
+                        </h3>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+    </section>
+
+
+
+
+
+    <div class="portfolio-lightbox" id="lightbox">
+
+
+        <span class="close-lightbox">
+
+            &times;
+
+        </span>
+
+
+
+        <img
+            id="lightbox-img"
+            style="display:none;"
+        >
+
+
+
+        <video
+            id="lightbox-video"
+            controls
+            autoplay
+            style="display:none;"
+        ></video>
+
+
+    </div>
+
+
+
+</div>
+
+
+
+
+
+<script>
+
+const cards = document.querySelectorAll(".portfolio-card");
+
+const lightbox = document.getElementById("lightbox");
+
+const lightboxImg = document.getElementById("lightbox-img");
+
+const lightboxVideo = document.getElementById("lightbox-video");
+
+const closeBtn = document.querySelector(".close-lightbox");
+
+
+
+cards.forEach(card=>{
+
+    card.addEventListener("click",()=>{
+
+
+        const file = card.dataset.file;
+
+        const type = card.dataset.type;
+
+
+        lightboxImg.style.display="none";
+
+        lightboxVideo.style.display="none";
+
+
+        lightboxImg.src="";
+
+        lightboxVideo.src="";
+
+
+
+        if(type==="video"){
+
+
+            lightboxVideo.src=file;
+
+            lightboxVideo.style.display="block";
+
+            lightboxVideo.load();
+
+
+        }else{
+
+
+            lightboxImg.src=file;
+
+            lightboxImg.style.display="block";
+
+
+        }
+
+
+
+        lightbox.classList.add("active");
+
+        document.body.style.overflow="hidden";
+
+
+    });
+
+
+});
+
+
+
+
+
+function closeLightbox(){
+
+
+    lightbox.classList.remove("active");
+
+
+    lightboxVideo.pause();
+
+    lightboxVideo.src="";
+
+
+    lightboxImg.src="";
+
+
+    document.body.style.overflow="auto";
+
+
+}
+
+
+
+
+
+closeBtn.addEventListener(
+"click",
+closeLightbox
+);
+
+
+
+
+lightbox.addEventListener(
+"click",
+(e)=>{
+
+
+    if(e.target===lightbox){
+
+        closeLightbox();
+
+    }
+
+
+});
+
+
+
+
+
+document.addEventListener(
+"keydown",
+(e)=>{
+
+
+    if(e.key==="Escape"){
+
+        closeLightbox();
+
+    }
+
+
+});
+
+
+
+
+
+
+const observer = new IntersectionObserver(
+(entries)=>{
+
+
+    entries.forEach(entry=>{
+
+
+        if(entry.isIntersecting){
+
+
+            entry.target.classList.add("show");
+
+            observer.unobserve(entry.target);
+
+
+        }
+
+
+    });
+
+
+},
+{
+    threshold:0.15
+});
+
+
+
+
+cards.forEach(card=>observer.observe(card));
+
+</script>
+
+
+
+{% endblock %}

@@ -1,0 +1,624 @@
+{% load static %}
+
+<section id="contacto" class="contact-section">
+
+    <!-- WAVE -->
+    <div class="contact-wave"></div>
+
+
+    <div class="contact-container">
+
+
+        <!-- LEFT -->
+        <div class="contact-left reveal">
+
+
+            <span>CONTÁCTANOS</span>
+
+
+            <h2>
+                CUÉNTANOS TU PROYECTO Y LO HACEMOS REALIDAD
+            </h2>
+
+
+
+            <form 
+                action="{% url 'contacto' %}" 
+                method="POST"
+                enctype="multipart/form-data"
+                class="contact-form"
+            >
+
+                {% csrf_token %}
+
+
+
+                <div class="form-grid">
+
+
+                    <input 
+                        type="text"
+                        name="nombre"
+                        placeholder="NOMBRE COMPLETO"
+                        required
+                    >
+
+
+
+                    <input 
+                        type="email"
+                        name="correo"
+                        placeholder="CORREO"
+                        required
+                    >
+
+
+
+                    <input 
+                        type="text"
+                        name="telefono"
+                        placeholder="TELÉFONO"
+                        required
+                    >
+
+
+
+
+                    <div class="contact-field">
+
+
+                        <select 
+                            name="asunto"
+                            required
+                        >
+
+                            <option value="" disabled selected>
+                                SELECCIONA UN ASUNTO
+                            </option>
+
+
+                            <option value="Bolsa de trabajo">
+                                Bolsa de trabajo
+                            </option>
+
+
+                            <option value="Cotización">
+                                Cotización
+                            </option>
+
+
+                        </select>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+
+
+                <!-- CAMPOS BOLSA DE TRABAJO -->
+
+
+                <div 
+                id="trabajoFields"
+                class="dynamic-fields"
+                >
+
+
+
+                    <div class="contact-field">
+
+
+                        <label 
+                        class="upload-label"
+                        for="cv"
+                        >
+                            ADJUNTA TU CV O PORTAFOLIO
+                        </label>
+
+
+
+                        <input
+
+                        type="file"
+
+                        id="cv"
+
+                        name="cv"
+
+                        accept=".pdf,.doc,.docx"
+
+                        >
+
+
+                    </div>
+
+
+
+
+                    <textarea
+
+                    name="porque_trabajar"
+
+                    placeholder="¿POR QUÉ QUIERES TRABAJAR CON NOSOTROS?"
+
+                    ></textarea>
+
+
+
+                </div>
+
+
+
+
+
+
+
+
+                <!-- CAMPOS COTIZACIÓN -->
+
+
+                <div 
+                id="cotizacionFields"
+                class="dynamic-fields"
+                >
+
+
+
+                    <input
+
+                    type="text"
+
+                    name="empresa"
+
+                    placeholder="NOMBRE DE LA EMPRESA"
+
+                    >
+
+
+
+
+                    <input
+
+                    type="text"
+
+                    name="redes"
+
+                    placeholder="REDES SOCIALES"
+
+                    >
+
+
+
+
+
+                    <textarea
+
+                    name="ayuda"
+
+                    placeholder="¿EN QUÉ TE PODEMOS AYUDAR?"
+
+                    ></textarea>
+
+
+
+                </div>
+
+
+
+
+
+                <button type="submit">
+
+                    ENVIAR MENSAJE
+
+                </button>
+
+
+
+
+            </form>
+
+
+        </div>
+
+
+
+
+
+
+
+
+        <!-- INFO -->
+
+
+        <div class="contact-info reveal">
+
+
+            <div class="info-item">
+
+
+                <h3>
+                    DIRECCIÓN
+                </h3>
+
+
+                <p>
+
+                    Batalla de Casa Mata 520,
+                    Chapultepec Sur,
+                    Morelia, Michoacán
+
+                </p>
+
+
+            </div>
+
+
+
+
+            <div class="info-item">
+
+
+                <h3>
+                    CORREO
+                </h3>
+
+
+                <a href="mailto:contacto@agenciamontana.com">
+
+                    contacto@agenciamontana.com
+
+                </a>
+
+
+            </div>
+
+
+
+
+
+            <div class="info-item">
+
+
+                <h3>
+                    TELÉFONO
+                </h3>
+
+
+                <a href="tel:4437776837">
+
+                    443 777 6837
+
+                </a>
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+
+
+
+
+
+
+        <!-- REDES -->
+
+
+        <div class="contact-right reveal">
+
+
+            <div class="socials">
+
+
+                <h3>
+                    SÍGUENOS
+                </h3>
+
+
+
+                <div class="social-icons">
+
+
+                    <a 
+                    href="https://www.facebook.com/AgenciaMontana/"
+                    target="_blank"
+                    >
+
+                        <i class='bx bxl-facebook-circle'></i>
+
+                    </a>
+
+
+
+
+                    <a 
+                    href="https://www.instagram.com/agencia_montana/"
+                    target="_blank"
+                    >
+
+                        <i class='bx bxl-instagram'></i>
+
+                    </a>
+
+
+
+
+
+                    <a 
+                    href="https://www.tiktok.com/@agencia_montana"
+                    target="_blank"
+                    >
+
+                        <i class='bx bxl-tiktok'></i>
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+</section>
+
+
+
+
+
+
+
+<!-- POPUP DE ÉXITO -->
+
+{% if enviado %}
+
+
+<div 
+class="success-popup"
+id="successPopup"
+>
+
+
+    <div class="popup-box">
+
+
+        <div class="check-icon">
+
+            ✓
+
+        </div>
+
+
+
+        <h3>
+
+            Mensaje enviado
+
+        </h3>
+
+
+
+
+        <p>
+
+            Tu información fue enviada correctamente.
+
+        </p>
+
+
+
+    </div>
+
+
+</div>
+
+
+{% endif %}
+
+
+
+
+
+
+
+<script>
+
+
+document.addEventListener(
+'DOMContentLoaded',
+()=>{
+
+
+const asuntoSelect =
+document.querySelector(
+'select[name="asunto"]'
+);
+
+
+
+const trabajoFields =
+document.getElementById(
+'trabajoFields'
+);
+
+
+
+const cotizacionFields =
+document.getElementById(
+'cotizacionFields'
+);
+
+
+
+
+
+asuntoSelect.addEventListener(
+'change',
+()=>{
+
+
+trabajoFields.classList.remove(
+'active'
+);
+
+
+cotizacionFields.classList.remove(
+'active'
+);
+
+
+
+
+if(
+asuntoSelect.value === 
+"Bolsa de trabajo"
+){
+
+
+trabajoFields.classList.add(
+'active'
+);
+
+
+}
+
+
+
+
+
+if(
+asuntoSelect.value === 
+"Cotización"
+){
+
+
+cotizacionFields.classList.add(
+'active'
+);
+
+
+}
+
+
+
+});
+
+
+
+
+
+
+/* ANIMACIONES */
+
+
+const sections =
+document.querySelectorAll(
+'.contact-left, .contact-info, .contact-right'
+);
+
+
+
+const observer =
+new IntersectionObserver(
+(entries)=>{
+
+
+entries.forEach(
+entry=>{
+
+
+if(entry.isIntersecting){
+
+
+entry.target.classList.add(
+'show'
+);
+
+
+}
+
+
+
+});
+
+
+},
+{
+threshold:0.2
+}
+);
+
+
+
+sections.forEach(
+section=>{
+
+observer.observe(section);
+
+});
+
+
+
+
+
+
+
+/* CERRAR POPUP */
+
+
+const popup =
+document.getElementById(
+'successPopup'
+);
+
+
+
+if(popup){
+
+
+setTimeout(
+()=>{
+
+
+popup.style.opacity="0";
+
+
+setTimeout(
+()=>{
+
+popup.remove();
+
+},
+500
+);
+
+
+},
+2500
+);
+
+
+}
+
+
+
+});
+
+</script>

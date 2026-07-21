@@ -1,0 +1,951 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>
+Aviso de Privacidad | Montana
+</title>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+html{
+    scroll-behavior:smooth;
+}
+
+
+body{
+
+    background:#020202;
+
+    color:#fff;
+
+    font-family:'Inter',sans-serif;
+
+    overflow-x:hidden;
+
+}
+
+
+
+/* =========================
+   HERO
+========================= */
+
+
+.privacy-header{
+
+
+    min-height:55vh;
+
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+
+    text-align:center;
+
+
+    padding:120px 20px 180px;
+
+
+    background:
+
+    radial-gradient(
+        circle at top,
+        rgba(200,168,79,.12),
+        transparent 35%
+    ),
+
+    #020202;
+
+}
+
+
+
+
+.privacy-logo{
+
+
+    width:clamp(220px,22vw,360px);
+
+
+    max-width:90%;
+
+
+    height:auto;
+
+
+    display:block;
+
+
+    margin-top:-120px;
+
+
+    margin-bottom:-50px;
+
+
+}
+
+
+
+.privacy-header span{
+
+
+    color:#c8a84f;
+
+
+    font-size:13px;
+
+
+    letter-spacing:4px;
+
+
+    font-weight:700;
+
+
+    text-transform:uppercase;
+
+
+}
+
+
+
+.privacy-header h1{
+
+
+    font-size:clamp(3rem,7vw,6rem);
+
+
+    line-height:.95;
+
+
+    font-weight:900;
+
+
+    margin-top:15px;
+
+
+}
+
+
+
+
+
+
+/* =========================
+   CARD
+========================= */
+
+
+.privacy-container{
+
+
+    width:100%;
+
+
+    max-width:1100px;
+
+
+    margin:-90px auto 100px;
+
+
+    padding:60px;
+
+
+    background:#0d0d0d;
+
+
+    border-radius:24px;
+
+
+    border:1px solid rgba(255,255,255,.06);
+
+
+    position:relative;
+
+
+}
+
+
+
+.privacy-container::before{
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    top:0;
+
+    left:0;
+
+
+    width:100%;
+
+    height:1px;
+
+
+    background:
+
+    linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        #c8a84f,
+
+        transparent
+
+    );
+
+}
+
+
+
+
+
+/* =========================
+INTRO
+========================= */
+
+
+.privacy-intro{
+
+
+    background:
+
+    rgba(200,168,79,.06);
+
+
+    border:
+
+    1px solid rgba(200,168,79,.12);
+
+
+    border-radius:16px;
+
+
+    padding:25px;
+
+
+    line-height:1.8;
+
+
+    color:#d8d8d8;
+
+
+    margin-bottom:50px;
+
+
+}
+
+
+
+
+
+
+
+/* =========================
+CONTENT
+========================= */
+
+
+.privacy-container h2{
+
+
+    color:#c8a84f;
+
+
+    font-size:24px;
+
+
+    font-weight:800;
+
+
+    margin-top:50px;
+
+
+    margin-bottom:15px;
+
+
+}
+
+
+
+.privacy-container h2:not(:first-of-type){
+
+
+    padding-top:35px;
+
+
+    border-top:
+
+    1px solid rgba(255,255,255,.06);
+
+
+}
+
+
+
+
+
+.privacy-container p{
+
+
+    color:#b8b8b8;
+
+
+    font-size:15px;
+
+
+    line-height:1.9;
+
+
+}
+
+
+
+.privacy-container ul{
+
+
+    margin-top:15px;
+
+
+    margin-left:25px;
+
+
+}
+
+
+
+.privacy-container li{
+
+
+    color:#b8b8b8;
+
+
+    margin-bottom:10px;
+
+
+    line-height:1.8;
+
+
+}
+
+
+
+
+
+
+/* =========================
+BUTTON
+========================= */
+
+
+.btn-back{
+
+
+    display:inline-flex;
+
+
+    align-items:center;
+
+
+    justify-content:center;
+
+
+    margin-top:50px;
+
+
+    padding:16px 38px;
+
+
+    border-radius:999px;
+
+
+    background:#c8a84f;
+
+
+    color:#000;
+
+
+    text-decoration:none;
+
+
+    font-weight:700;
+
+
+    transition:.3s ease;
+
+
+}
+
+
+
+.btn-back:hover{
+
+
+    transform:translateY(-4px);
+
+
+    box-shadow:
+
+    0 15px 30px
+
+    rgba(200,168,79,.25);
+
+
+}
+<style>
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width:992px){
+
+    .privacy-header{
+
+        padding:100px 30px 140px;
+    }
+
+
+    .privacy-logo{
+
+        width:280px;
+
+        margin-top:-80px;
+
+        margin-bottom:-25px;
+
+    }
+
+
+    .privacy-container{
+
+        max-width:90%;
+
+        padding:40px;
+
+    }
+
+}
+
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width:768px){
+
+
+    .privacy-header{
+
+
+        min-height:45vh;
+
+
+        padding:80px 20px 100px;
+
+
+    }
+
+
+
+    .privacy-logo{
+
+
+        width:220px;
+
+
+        margin-top:-40px;
+
+
+        margin-bottom:0;
+
+
+    }
+
+
+
+    .privacy-header span{
+
+
+        font-size:11px;
+
+
+        letter-spacing:3px;
+
+
+    }
+
+
+
+
+    .privacy-header h1{
+
+
+        font-size:2.5rem;
+
+
+    }
+
+
+
+
+    .privacy-container{
+
+
+        width:calc(100% - 30px);
+
+
+        margin:-40px auto 50px;
+
+
+        padding:25px;
+
+
+        border-radius:18px;
+
+
+    }
+
+
+
+
+    .privacy-container h2{
+
+
+        font-size:20px;
+
+
+    }
+
+
+
+
+    .privacy-container p,
+
+    .privacy-container li{
+
+
+        font-size:14px;
+
+
+    }
+
+
+
+
+    .btn-back{
+
+
+        width:100%;
+
+
+    }
+
+
+
+}
+
+
+
+
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+
+@media (max-width:480px){
+
+
+    .privacy-header{
+
+
+        padding:70px 15px 90px;
+
+
+    }
+
+
+
+    .privacy-logo{
+
+
+        width:180px;
+
+
+    }
+
+
+
+
+    .privacy-header h1{
+
+
+        font-size:2rem;
+
+
+    }
+
+
+
+
+
+    .privacy-container{
+
+
+        width:calc(100% - 20px);
+
+
+        padding:20px;
+
+
+    }
+
+
+
+
+
+    .privacy-container h2{
+
+
+        font-size:18px;
+
+
+    }
+
+
+
+
+
+    .privacy-container p,
+
+    .privacy-container li{
+
+
+        font-size:13px;
+
+
+    }
+
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+
+<section class="privacy-header">
+
+
+    <img
+
+        src="{% static 'img/montana.png' %}"
+
+        alt="Montana"
+
+        class="privacy-logo"
+
+    >
+
+
+
+    <span>
+
+        LEGAL
+
+    </span>
+
+
+
+    <h1>
+
+        Aviso de<br>
+
+        Privacidad
+
+    </h1>
+
+
+</section>
+
+
+
+
+
+<section class="privacy-container">
+
+
+
+    <div class="privacy-intro">
+
+
+        En cumplimiento con la Ley Federal de Protección de Datos Personales en Posesión de los Particulares, Agencia Montana pone a disposición de sus usuarios el presente Aviso de Privacidad, con el objetivo de informar sobre el tratamiento y protección de la información personal recabada a través de este sitio web.
+
+
+    </div>
+
+
+
+
+
+    <h2>
+        1. Responsable del tratamiento de datos
+    </h2>
+
+
+    <p>
+
+        Agencia Montana es responsable del uso, manejo y protección de los datos personales proporcionados por los usuarios a través de formularios, correos electrónicos o cualquier medio de contacto disponible en este sitio web.
+
+    </p>
+
+
+
+
+
+    <h2>
+        2. Datos personales recabados
+    </h2>
+
+
+    <p>
+        Podemos solicitar información como:
+    </p>
+
+
+
+    <ul>
+
+        <li>
+            Nombre completo.
+        </li>
+
+
+        <li>
+            Correo electrónico.
+        </li>
+
+
+        <li>
+            Número telefónico.
+        </li>
+
+
+        <li>
+            Empresa o marca.
+        </li>
+
+
+        <li>
+            Información relacionada con proyectos o solicitudes.
+        </li>
+
+
+    </ul>
+
+
+
+
+
+
+
+    <h2>
+        3. Finalidad del uso de la información
+    </h2>
+
+
+
+    <p>
+
+        Los datos personales recabados podrán utilizarse para:
+
+    </p>
+
+
+
+    <ul>
+
+
+        <li>
+            Dar respuesta a solicitudes de información.
+        </li>
+
+
+        <li>
+            Contactar clientes potenciales.
+        </li>
+
+
+        <li>
+            Enviar propuestas comerciales.
+        </li>
+
+
+        <li>
+            Brindar seguimiento a proyectos.
+        </li>
+
+
+        <li>
+            Mejorar la experiencia de navegación.
+        </li>
+
+
+        <li>
+            Cumplir obligaciones legales aplicables.
+        </li>
+
+
+    </ul>
+
+
+
+
+
+
+
+
+    <h2>
+        4. Protección de datos
+    </h2>
+
+
+    <p>
+
+        Agencia Montana implementa medidas administrativas, técnicas y físicas para proteger la información personal contra daño, pérdida, alteración, destrucción o acceso no autorizado.
+
+    </p>
+
+
+
+
+
+
+
+    <h2>
+        5. Uso de cookies
+    </h2>
+
+
+    <p>
+
+        Este sitio puede utilizar cookies y tecnologías similares para analizar el comportamiento de navegación, mejorar la experiencia del usuario y optimizar nuestros servicios digitales.
+
+    </p>
+
+
+
+
+
+
+
+    <h2>
+        6. Derechos ARCO
+    </h2>
+
+
+    <p>
+
+        El titular de los datos podrá ejercer sus derechos de Acceso, Rectificación, Cancelación u Oposición (ARCO) mediante solicitud enviada a través de los medios de contacto oficiales de Agencia Montana.
+
+    </p>
+
+
+
+
+
+
+
+
+    <h2>
+        7. Modificaciones al aviso
+    </h2>
+
+
+    <p>
+
+        Agencia Montana se reserva el derecho de modificar el presente Aviso de Privacidad en cualquier momento. Cualquier actualización será publicada en esta misma página.
+
+    </p>
+
+
+
+
+
+
+
+    <h2>
+        8. Contacto
+    </h2>
+
+
+    <p>
+
+        Para cualquier duda relacionada con este Aviso de Privacidad o el tratamiento de sus datos personales, puede ponerse en contacto con nosotros a través de los medios oficiales publicados en este sitio web.
+
+    </p>
+
+
+
+
+
+
+    <!-- BOTÓN DJANGO -->
+
+    <a 
+        href="{% url 'inicio' %}" 
+        class="btn-back"
+    >
+
+        Volver al inicio
+
+    </a>
+
+
+
+</section>
+
+
+
+</body>
+
+</html>

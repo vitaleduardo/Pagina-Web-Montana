@@ -1,0 +1,100 @@
+{% load i18n static %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <title>
+        {% block title %}
+            Montana Manager
+        {% endblock %}
+    </title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/custom_admin.css' %}">
+
+    {% block extrastyle %}{% endblock %}
+
+    {% block extrahead %}{% endblock %}
+
+</head>
+
+<body>
+
+<div id="wrapper">
+
+    <!-- HEADER -->
+
+    <header class="admin-header">
+
+        <div class="logo">
+
+            <a href="{% url 'admin:index' %}">
+
+                <img src="{% static 'img/logo.png' %}" alt="Montana">
+
+            </a>
+
+        </div>
+
+        <div class="header-title">
+
+            <h1>MONTANA MANAGER</h1>
+
+            <span>Panel Administrativo</span>
+
+        </div>
+
+        <div class="header-user">
+
+            Bienvenido
+
+            <strong>{{ user.username|upper }}</strong>
+
+        </div>
+
+    </header>
+
+    <!-- CONTENIDO -->
+
+    <main class="admin-content">
+
+        {% block messages %}
+
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <div class="message {{ message.tags }}">
+
+                        {{ message }}
+
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endblock %}
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+</div>
+
+{% block footer %}{% endblock %}
+
+</body>
+
+</html>

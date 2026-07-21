@@ -1,0 +1,67 @@
+<section id="clientes" class="brands-section">
+
+    <div class="brands-header">
+        <span>MARCAS QUE</span>
+        <h2>HAN CONFIADO EN NOSOTROS</h2>
+        <div class="line"></div>
+    </div>
+
+    <div class="brands-slider" id="brandsSlider">
+
+        <div class="brands-track">
+
+            {% for empresa in empresas %}
+
+            <div class="brand-item">
+
+                {% if empresa.link %}
+                <a
+                    href="{{ empresa.link }}"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                {% endif %}
+
+                    <img
+                        src="{{ empresa.logo.url }}"
+                        alt="{{ empresa.nombre }}"
+                    >
+
+                {% if empresa.link %}
+                </a>
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+            {% for empresa in empresas %}
+
+            <div class="brand-item">
+
+                {% if empresa.link %}
+                <a
+                    href="{{ empresa.link }}"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                {% endif %}
+
+                    <img
+                        src="{{ empresa.logo.url }}"
+                        alt="{{ empresa.nombre }}"
+                    >
+
+                {% if empresa.link %}
+                </a>
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <div class="wave"></div>
+
+</section>

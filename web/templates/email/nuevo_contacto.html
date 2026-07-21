@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light only">
+
+<title>Nuevo contacto</title>
+
+</head>
+
+
+<body style="
+margin:0;
+padding:0;
+background:#000000;
+font-family:Arial, Helvetica, sans-serif;
+color:#ffffff;
+">
+
+
+<div style="
+background:#000000;
+padding:40px;
+color:#ffffff;
+">
+
+
+<div style="
+max-width:650px;
+margin:auto;
+background:#0d0d0d;
+border-radius:28px;
+overflow:hidden;
+border:1px solid #222222;
+">
+
+
+<!-- HEADER -->
+
+<div style="
+padding:55px 40px;
+text-align:center;
+background:#00111a;
+">
+
+
+<img 
+src="https://drive.google.com/uc?export=view&id=152MdWFDNq36nAgtvsibFi4BfWe7z9lw6"
+alt="Agencia Montana"
+style="
+width:170px;
+margin-bottom:25px;
+display:block;
+margin-left:auto;
+margin-right:auto;
+"
+>
+
+
+<h1 style="
+margin:0;
+color:#ffffff;
+font-size:34px;
+letter-spacing:2px;
+">
+
+NUEVO CONTACTO
+
+</h1>
+
+
+</div>
+
+
+
+
+<!-- CONTENIDO -->
+
+<div style="
+padding:45px;
+background:#0d0d0d;
+">
+
+
+
+<!-- DATOS GENERALES -->
+
+<div style="
+background:#111827;
+padding:30px;
+border-radius:20px;
+color:#ffffff;
+">
+
+
+<p style="
+color:#ffffff;
+font-size:16px;
+">
+
+<strong style="color:#ffffff;">
+Nombre:
+</strong>
+
+{{ nombre }}
+
+</p>
+
+
+
+<p style="
+color:#ffffff;
+font-size:16px;
+">
+
+<strong style="color:#ffffff;">
+Correo:
+</strong>
+
+{{ correo }}
+
+</p>
+
+
+
+<p style="
+color:#ffffff;
+font-size:16px;
+">
+
+<strong style="color:#ffffff;">
+Teléfono:
+</strong>
+
+{{ telefono }}
+
+</p>
+
+
+
+<p style="
+color:#ffffff;
+font-size:16px;
+">
+
+<strong style="color:#ffffff;">
+Asunto:
+</strong>
+
+{{ asunto }}
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+<!-- COTIZACION -->
+
+{% if asunto == "Cotización" %}
+
+
+<div style="
+margin-top:25px;
+background:#111827;
+padding:30px;
+border-radius:20px;
+color:#ffffff;
+">
+
+
+<h2 style="
+margin-top:0;
+color:#08B8FF;
+font-size:22px;
+">
+
+Información de cotización
+
+</h2>
+
+
+
+<p style="
+color:#ffffff;
+">
+
+<strong>
+Empresa:
+</strong>
+
+{{ empresa }}
+
+</p>
+
+
+
+<p style="
+color:#ffffff;
+">
+
+<strong>
+Redes sociales:
+</strong>
+
+{{ redes }}
+
+</p>
+
+
+
+<p style="
+color:#ffffff;
+">
+
+<strong>
+¿En qué podemos ayudar?
+</strong>
+
+</p>
+
+
+
+<div style="
+background:#0d0d0d;
+padding:20px;
+border-radius:15px;
+color:#dddddd;
+line-height:1.7;
+">
+
+{{ ayuda }}
+
+</div>
+
+
+
+</div>
+
+
+{% endif %}
+
+
+
+
+
+
+
+
+<!-- BOLSA DE TRABAJO -->
+
+{% if asunto == "Bolsa de trabajo" %}
+
+
+<div style="
+margin-top:25px;
+background:#111827;
+padding:30px;
+border-radius:20px;
+color:#ffffff;
+">
+
+
+<h2 style="
+margin-top:0;
+color:#08B8FF;
+font-size:22px;
+">
+
+Información laboral
+
+</h2>
+
+
+
+
+<p style="
+color:#ffffff;
+">
+
+<strong>
+¿Por qué quieres trabajar con nosotros?
+</strong>
+
+</p>
+
+
+
+<div style="
+background:#0d0d0d;
+padding:20px;
+border-radius:15px;
+color:#dddddd;
+line-height:1.7;
+">
+
+{{ porque_trabajar }}
+
+</div>
+
+
+
+
+
+{% if cv %}
+
+<p style="
+margin-top:25px;
+color:#ffffff;
+">
+
+<strong>
+Archivo adjunto:
+</strong>
+
+CV enviado correctamente.
+
+</p>
+
+{% endif %}
+
+
+
+</div>
+
+
+{% endif %}
+
+
+
+
+
+
+</div>
+
+
+
+
+
+<!-- FOOTER -->
+
+<div style="
+padding:30px;
+text-align:center;
+background:#000000;
+">
+
+
+<p style="
+margin:0;
+color:#888888;
+font-size:14px;
+">
+
+Agencia Montana  
+<br>
+Morelia, Michoacán.
+
+</p>
+
+
+</div>
+
+
+
+
+</div>
+
+
+</div>
+
+
+</body>
+
+</html>

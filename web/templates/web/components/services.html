@@ -1,0 +1,160 @@
+{% load static %}
+
+<section id="servicios" class="services-section">
+
+    <!-- HEADER -->
+    <div class="services-header">
+
+        <span>NUESTROS</span>
+
+        <h2>SERVICIOS</h2>
+
+        <p>
+            Soluciones creativas para hacer crecer tu marca.
+        </p>
+
+    </div>
+
+    <!-- CONTAINER -->
+    <div class="services-container">
+
+        <!-- CARD 1 -->
+        <div class="service-card">
+
+            <div class="service-image">
+                <img src="{% static 'img/generacion.png' %}" alt="Creación de marca">
+            </div>
+
+            <div class="service-overlay"></div>
+
+            <div class="service-content">
+
+                <div class="service-icon">
+                    <i class='bx bx-paint'></i>
+                </div>
+
+                <h3 class="service-title">
+                    CREACIÓN <br>
+                    <span>DE MARCA</span>
+                </h3>
+
+                <p class="service-description">
+                    Creamos marcas que conectan,
+                    comunican y dejan huella.
+                </p>
+
+                <ul class="service-list">
+                    <li>Naming</li>
+                    <li>Logotipos</li>
+                    <li>Imagen corporativa</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="service-card yellow">
+
+            <div class="service-image">
+                <img src="{% static 'img/marketing.png' %}" alt="Marketing Digital">
+            </div>
+
+            <div class="service-overlay"></div>
+
+            <div class="service-content">
+
+                <div class="service-icon">
+                    <i class='bx bxs-megaphone'></i>
+                </div>
+
+                <h3 class="service-title">
+                    MARKETING <br>
+                    <span>DIGITAL</span>
+                </h3>
+
+                <p class="service-description">
+                    Estrategias digitales que impulsan
+                    tu presencia y generan resultados.
+                </p>
+
+                <ul class="service-list">
+                    <li>Redes sociales</li>
+                    <li>Sitios web</li>
+                    <li>Tiendas en línea</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="service-card green">
+
+            <div class="service-image">
+                <img src="{% static 'img/publicidad.jpg' %}" alt="Campañas de Publicidad">
+            </div>
+
+            <div class="service-overlay"></div>
+
+            <div class="service-content">
+
+                <div class="service-icon">
+                    <i class='bx bx-target-lock'></i>
+                </div>
+
+                <h3 class="service-title">
+                    CAMPAÑAS <br>
+                    <span>DE PUBLICIDAD</span>
+                </h3>
+
+                <p class="service-description">
+                    Diseñamos campañas creativas
+                    que impactan y convierten.
+                </p>
+
+                <ul class="service-list">
+                    <li>Concepto publicitario</li>
+                    <li>Campañas 360°</li>
+                    <li>Estrategia BTL</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const cards = document.querySelectorAll(".service-card");
+
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach((entry) => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("show");
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.1
+    });
+
+    cards.forEach((card) => {
+
+        observer.observe(card);
+
+    });
+
+});
+
+</script>

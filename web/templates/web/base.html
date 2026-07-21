@@ -1,0 +1,86 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <!-- FAVICON -->
+    <link 
+        rel="icon" 
+        type="image/png" 
+        sizes="32x32"
+        href="{% static 'img/favicon.png' %}"
+    >
+
+    <link 
+        rel="icon" 
+        type="image/png" 
+        sizes="16x16"
+        href="{% static 'img/favicon.png' %}"
+    >
+
+    <link 
+        rel="apple-touch-icon"
+        href="{% static 'img/favicon.png' %}"
+    >
+
+
+    <meta charset="UTF-8">
+
+    <meta 
+    name="viewport" 
+    content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}
+        Montana
+        {% endblock %}
+    </title>
+
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+
+    <!-- CSS GLOBAL -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+
+    <!-- BOXICONS -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/contact.css' %}">
+    {% block extra_css %}
+    {% endblock %}
+
+
+
+</head>
+
+
+<body class="bg-black text-white">
+
+
+    {% include 'web/components/navbar.html' %}
+
+
+    {% block content %}
+    {% endblock %}
+
+
+
+    {% block extra_js %}
+    {% endblock %}
+
+
+</body>
+
+</html>

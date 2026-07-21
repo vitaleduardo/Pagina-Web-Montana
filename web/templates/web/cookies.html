@@ -1,0 +1,614 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>
+Política de Cookies | Montana
+</title>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+
+  *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#020202;
+    color:#fff;
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.privacy-header{
+
+    min-height:55vh;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    padding:120px 20px 180px;
+
+    background:
+    radial-gradient(
+        circle at top,
+        rgba(200,168,79,.12),
+        transparent 35%
+    ),
+    #020202;
+}
+
+.privacy-logo{
+
+    width:clamp(220px,22vw,360px);
+
+    max-width:90%;
+
+    height:auto;
+
+    display:block;
+
+    margin-top:-120px;
+    margin-bottom:-50px;
+}
+
+.privacy-header span{
+
+    color:#c8a84f;
+
+    font-size:13px;
+
+    letter-spacing:4px;
+
+    font-weight:700;
+
+    text-transform:uppercase;
+}
+
+.privacy-header h1{
+
+    font-size:clamp(3rem,7vw,6rem);
+
+    line-height:.95;
+
+    font-weight:900;
+
+    margin-top:15px;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.privacy-container{
+
+    width:100%;
+
+    max-width:1100px;
+
+    margin:-90px auto 100px;
+
+    padding:60px;
+
+    background:#0d0d0d;
+
+    border-radius:24px;
+
+    border:1px solid rgba(255,255,255,.06);
+
+    position:relative;
+}
+
+.privacy-container::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:1px;
+
+    background:
+    linear-gradient(
+        90deg,
+        transparent,
+        #c8a84f,
+        transparent
+    );
+}
+
+/* =========================
+   INTRO
+========================= */
+
+.privacy-intro{
+
+    background:
+    rgba(200,168,79,.06);
+
+    border:1px solid
+    rgba(200,168,79,.12);
+
+    border-radius:16px;
+
+    padding:25px;
+
+    line-height:1.8;
+
+    color:#d8d8d8;
+
+    margin-bottom:50px;
+}
+
+/* =========================
+   CONTENT
+========================= */
+
+.privacy-container h2{
+
+    color:#c8a84f;
+
+    font-size:24px;
+
+    font-weight:800;
+
+    margin-top:50px;
+
+    margin-bottom:15px;
+}
+
+.privacy-container h2:not(:first-of-type){
+
+    padding-top:35px;
+
+    border-top:
+    1px solid rgba(255,255,255,.06);
+}
+
+.privacy-container p{
+
+    color:#b8b8b8;
+
+    font-size:15px;
+
+    line-height:1.9;
+}
+
+.privacy-container ul{
+
+    margin-top:15px;
+
+    margin-left:25px;
+}
+
+.privacy-container li{
+
+    color:#b8b8b8;
+
+    margin-bottom:10px;
+
+    line-height:1.8;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.btn-back{
+
+    display:inline-flex;
+
+    align-items:center;
+    justify-content:center;
+
+    margin-top:50px;
+
+    padding:16px 38px;
+
+    border-radius:999px;
+
+    background:#c8a84f;
+
+    color:#000;
+
+    text-decoration:none;
+
+    font-weight:700;
+
+    transition:.3s ease;
+}
+
+.btn-back:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+    0 15px 30px
+    rgba(200,168,79,.25);
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width:992px){
+
+    .privacy-header{
+
+        padding:100px 30px 140px;
+    }
+
+    .privacy-logo{
+
+        width:280px;
+
+        margin-top:-80px;
+        margin-bottom:-25px;
+    }
+
+    .privacy-container{
+
+        max-width:90%;
+
+        padding:40px;
+    }
+
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width:768px){
+
+    .privacy-header{
+
+        min-height:45vh;
+
+        padding:80px 20px 100px;
+    }
+
+    .privacy-logo{
+
+        width:220px;
+
+        margin-top:-40px;
+        margin-bottom:0;
+    }
+
+    .privacy-header span{
+
+        font-size:11px;
+
+        letter-spacing:3px;
+    }
+
+    .privacy-header h1{
+
+        font-size:2.5rem;
+    }
+
+    .privacy-container{
+
+        width:calc(100% - 30px);
+
+        margin:-40px auto 50px;
+
+        padding:25px;
+
+        border-radius:18px;
+    }
+
+    .privacy-container h2{
+
+        font-size:20px;
+    }
+
+    .privacy-container p,
+    .privacy-container li{
+
+        font-size:14px;
+    }
+
+    .btn-back{
+
+        width:100%;
+    }
+
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width:480px){
+
+    .privacy-header{
+
+        padding:70px 15px 90px;
+    }
+
+    .privacy-logo{
+
+        width:180px;
+    }
+
+    .privacy-header h1{
+
+        font-size:2rem;
+    }
+
+    .privacy-container{
+
+        width:calc(100% - 20px);
+
+        padding:20px;
+    }
+
+    .privacy-container h2{
+
+        font-size:18px;
+    }
+
+    .privacy-container p,
+    .privacy-container li{
+
+        font-size:13px;
+    }
+
+}
+    </style>
+
+</head>
+
+
+<body>
+
+
+<section class="privacy-header">
+
+
+<img
+src="{% static 'img/montana.png' %}"
+alt="Montana"
+class="privacy-logo"
+>
+
+
+<span>
+LEGAL
+</span>
+
+
+<h1>
+Política de<br>
+Cookies
+</h1>
+
+
+</section>
+
+
+
+
+
+<section class="privacy-container">
+
+
+<div class="privacy-intro">
+
+
+En Agencia Montana utilizamos cookies y tecnologías similares para mejorar la experiencia de navegación, analizar el tráfico del sitio web y optimizar nuestros servicios digitales.
+
+
+</div>
+
+
+
+
+
+<h2>
+1. ¿Qué son las cookies?
+</h2>
+
+
+<p>
+Las cookies son pequeños archivos de texto que se almacenan en su dispositivo cuando visita un sitio web. Su función principal es recordar información sobre la navegación del usuario para ofrecer una experiencia más eficiente y personalizada.
+</p>
+
+
+
+
+
+<h2>
+2. Información que recopilamos
+</h2>
+
+
+<p>
+Las cookies pueden recopilar información relacionada con:
+</p>
+
+
+<ul>
+
+<li>
+Páginas visitadas dentro del sitio.
+</li>
+
+<li>
+Tiempo de permanencia.
+</li>
+
+<li>
+Tipo de navegador utilizado.
+</li>
+
+<li>
+Dispositivo desde el que se accede.
+</li>
+
+<li>
+Preferencias de navegación.
+</li>
+
+</ul>
+
+
+
+
+
+<h2>
+3. Tipos de cookies utilizadas
+</h2>
+
+
+<ul>
+
+
+<li>
+
+<strong>
+Cookies técnicas:
+</strong>
+
+Necesarias para el correcto funcionamiento del sitio web.
+
+</li>
+
+
+
+<li>
+
+<strong>
+Cookies analíticas:
+</strong>
+
+Permiten conocer el comportamiento de los visitantes y mejorar el rendimiento del sitio.
+
+</li>
+
+
+
+<li>
+
+<strong>
+Cookies de personalización:
+</strong>
+
+Guardan configuraciones y preferencias del usuario.
+
+</li>
+
+
+
+<li>
+
+<strong>
+Cookies de terceros:
+</strong>
+
+Utilizadas por herramientas externas de análisis y medición.
+
+</li>
+
+
+</ul>
+
+
+
+
+
+
+<h2>
+4. Administración de cookies
+</h2>
+
+
+<p>
+
+El usuario puede aceptar, rechazar o eliminar las cookies mediante la configuración de su navegador. Algunas funcionalidades del sitio podrían verse limitadas si las cookies son deshabilitadas.
+
+</p>
+
+
+
+
+
+<h2>
+5. Cambios en esta política
+</h2>
+
+
+<p>
+
+Agencia Montana podrá actualizar esta Política de Cookies cuando sea necesario para cumplir con cambios legales, técnicos o de funcionamiento del sitio web.
+
+</p>
+
+
+
+
+
+
+<h2>
+6. Contacto
+</h2>
+
+
+<p>
+
+Para cualquier duda relacionada con el uso de cookies en este sitio web, puede ponerse en contacto con nosotros a través de los medios oficiales de Agencia Montana.
+
+</p>
+
+
+
+
+
+
+<a 
+href="{% url 'inicio' %}" 
+class="btn-back"
+>
+
+Volver al inicio
+
+</a>
+
+
+
+</section>
+
+
+
+</body>
+
+</html>

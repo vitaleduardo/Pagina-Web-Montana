@@ -1,0 +1,86 @@
+{% load static %}
+
+<!-- PRELOADER -->
+<div id="preloader">
+
+    <video
+        id="introVideo"
+        autoplay
+        muted
+        playsinline
+    >
+        <source src="{% static 'video/logo.mp4' %}" type="video/mp4">
+    </video>
+
+</div>
+
+<!-- HERO -->
+<section id="inicio" class="hero-section">
+
+    <video
+        id="logoVideo"
+        autoplay
+        muted
+        playsinline
+        class="logo-video"
+    >
+        <source src="{% static 'video/logo.mp4' %}" type="video/mp4">
+    </video>
+
+</section>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const introVideo = document.getElementById("introVideo");
+    const preloader = document.getElementById("preloader");
+
+    const heroVideo = document.getElementById("logoVideo");
+    const section = document.querySelector(".hero-section");
+
+    /* PRELOADER */
+
+    introVideo.addEventListener("ended", () => {
+
+        preloader.classList.add("closing");
+
+        setTimeout(() => {
+
+            preloader.classList.add("hide");
+
+            heroVideo.pause();
+            heroVideo.currentTime = 0;
+
+            heroVideo.play().catch(() => {});
+
+        }, 900);
+
+    });
+
+    /* HERO */
+
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                heroVideo.pause();
+                heroVideo.currentTime = 0;
+
+                heroVideo.play().catch(() => {});
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.6
+    });
+
+    observer.observe(section);
+
+});
+
+</script>

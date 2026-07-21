@@ -1,0 +1,71 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}
+Montana Manager
+{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="{% static 'css/custom_admin.css' %}">
+
+{% endblock %}
+
+
+{% block branding %}
+
+<div class="montana-header">
+
+    <div class="montana-logo">
+
+        <a href="{% url 'admin:index' %}">
+
+            <img
+                src="{% static 'img/logo.png' %}"
+                alt="Montana"
+            >
+
+        </a>
+
+    </div>
+
+    <div class="montana-title">
+
+        <h1>
+
+            <a href="{% url 'admin:index' %}">
+
+                MONTANA MANAGER
+
+            </a>
+
+        </h1>
+
+        <span>
+            Panel Administrativo
+        </span>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+
+{% block nav-global %}
+
+<div class="montana-user">
+
+    Bienvenido,
+    <strong>{{ user.username|upper }}</strong>
+
+</div>
+
+{% endblock %}

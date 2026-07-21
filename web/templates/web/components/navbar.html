@@ -1,0 +1,146 @@
+{% load static %}
+
+<nav class="fixed top-0 left-0 w-full z-50 bg-black/30 backdrop-blur-md px-8 py-1 flex justify-between items-center">
+
+    <!-- Logo -->
+    <a href="{% url 'inicio' %}#inicio" class="w-[180px] block">
+
+        <img
+            src="{% static 'img/moontana.png' %}"
+            alt="Montana Logo"
+            class="logo-recortado"
+        >
+
+    </a>
+
+    <!-- Botón menú -->
+    <button id="menuBtn" class="space-y-2 z-50 relative">
+
+        <div class="w-8 h-[2px] bg-white transition-all duration-300"></div>
+        <div class="w-8 h-[2px] bg-white transition-all duration-300"></div>
+        <div class="w-8 h-[2px] bg-white transition-all duration-300"></div>
+
+    </button>
+
+    <!-- Overlay -->
+    <div
+        id="overlay"
+        class="fixed inset-0 bg-black/0 backdrop-blur-none opacity-0 pointer-events-none transition-all duration-500">
+    </div>
+
+    <!-- Menú -->
+    <div
+        id="mobileMenu"
+        class="fixed top-0 right-[-100%] w-[55%] md:w-[35%] h-screen bg-black/80 backdrop-blur-3xl transition-all duration-500 flex flex-col justify-center items-center gap-10 border-l border-white/10 shadow-2xl">
+
+        <a href="{% url 'inicio' %}#inicio"
+            class="menu-link text-white text-2xl hover:text-cyan-400 transition">
+            Inicio
+        </a>
+
+        <a href="{% url 'inicio' %}#servicios"
+            class="menu-link text-white text-2xl hover:text-cyan-400 transition">
+            Servicios
+        </a>
+
+        <a href="{% url 'inicio' %}#portafolio"
+            class="menu-link text-white text-2xl hover:text-cyan-400 transition">
+            Portafolio
+        </a>
+
+        <a href="{% url 'inicio' %}#clientes"
+            class="menu-link text-white text-2xl hover:text-cyan-400 transition">
+            Clientes
+        </a>
+
+        <a href="{% url 'inicio' %}#contacto"
+            class="menu-link text-white text-2xl hover:text-cyan-400 transition">
+            Contacto
+        </a>
+
+    </div>
+
+</nav>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const overlay = document.getElementById("overlay");
+    const menuLinks = document.querySelectorAll(".menu-link");
+
+    let menuOpen = false;
+
+    function openMenu() {
+
+        mobileMenu.style.right = "0";
+
+        overlay.classList.remove(
+            "opacity-0",
+            "pointer-events-none",
+            "bg-black/0",
+            "backdrop-blur-none"
+        );
+
+        overlay.classList.add(
+            "opacity-100",
+            "bg-black/40",
+            "backdrop-blur-md"
+        );
+
+        menuOpen = true;
+
+    }
+
+    function closeMenu() {
+
+        mobileMenu.style.right = "-100%";
+
+        overlay.classList.remove(
+            "opacity-100",
+            "bg-black/40",
+            "backdrop-blur-md"
+        );
+
+        overlay.classList.add(
+            "opacity-0",
+            "pointer-events-none",
+            "bg-black/0",
+            "backdrop-blur-none"
+        );
+
+        menuOpen = false;
+
+    }
+
+    menuBtn.addEventListener("click", function () {
+
+        if (menuOpen) {
+            closeMenu();
+        } else {
+            openMenu();
+        }
+
+    });
+
+    menuLinks.forEach(function(link){
+
+        link.addEventListener("click", function(){
+
+            closeMenu();
+
+        });
+
+    });
+
+    overlay.addEventListener("click", function(){
+
+        closeMenu();
+
+    });
+
+});
+
+</script>

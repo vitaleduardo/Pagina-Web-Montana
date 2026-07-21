@@ -1,0 +1,76 @@
+<section class="about-section">
+
+
+{% for item in items %}
+
+<div class="about-row">
+
+
+    <!-- TITULO -->
+    <div class="about-title">
+
+        <h2 style="color: {{ item.color }};">
+            {{ item.titulo }}
+        </h2>
+
+    </div>
+
+
+
+    <!-- TEXTO -->
+    <div class="about-text">
+
+        <p>
+            {{ item.texto }}
+        </p>
+
+    </div>
+
+
+</div>
+
+
+{% endfor %}
+
+
+</section>
+
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const rows = document.querySelectorAll('.about-row');
+
+
+    const observer = new IntersectionObserver((entries)=>{
+
+        entries.forEach(entry=>{
+
+            if(entry.isIntersecting){
+
+                entry.target.classList.add('show');
+
+            }
+
+        });
+
+
+    },{
+        threshold:0.2
+    });
+
+
+
+    rows.forEach(row=>{
+
+        observer.observe(row);
+
+    });
+
+
+});
+
+
+</script>

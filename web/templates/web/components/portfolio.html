@@ -1,0 +1,229 @@
+<section id="portafolio" class="portfolio-section">
+
+    <div class="portfolio-header">
+
+        <span>NUESTRO</span>
+
+        <h2>PORTAFOLIO</h2>
+
+        <p>Explora todo lo que somos capaces de hacer.</p>
+
+    </div>
+
+    <div class="portfolio-grid">
+
+        {% for proyecto in proyectos %}
+
+        <div
+            class="portfolio-card"
+            data-file="{{ proyecto.archivo.url }}"
+            data-type="{% if proyecto.tipo == 'video' %}video{% else %}image{% endif %}"
+        >
+
+            {% if proyecto.tipo == "video" %}
+
+                <video autoplay muted loop playsinline>
+
+                    <source src="{{ proyecto.archivo.url }}">
+
+                </video>
+
+            {% else %}
+
+                <img
+                    src="{{ proyecto.archivo.url }}"
+                    alt="{{ proyecto.titulo }}"
+                >
+
+            {% endif %}
+
+            <div class="overlay"></div>
+
+            <div class="portfolio-content">
+
+                <span>
+
+                    {{ proyecto.categoria }}
+
+                </span>
+
+                <div class="bottom-content">
+
+                    <h3>
+
+                        {{ proyecto.titulo }}
+
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <p>No hay proyectos disponibles.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="portfolio-btn">
+
+        <a href="{% url 'portafolio' %}">
+
+            VER MÁS
+
+        </a>
+
+    </div>
+
+</section>
+
+<!-- LIGHTBOX -->
+
+<div class="portfolio-lightbox" id="portfolioLightbox">
+
+    <span class="close-lightbox">
+
+        &times;
+
+    </span>
+
+    <img
+        id="lightboxImage"
+        alt="Vista previa"
+        style="display:none;"
+    >
+
+    <video
+        id="lightboxVideo"
+        controls
+        autoplay
+        style="display:none;"
+    ></video>
+
+</div>
+
+<script>
+
+const cards = document.querySelectorAll(".portfolio-card");
+
+const lightbox = document.getElementById("portfolioLightbox");
+
+const lightboxImage = document.getElementById("lightboxImage");
+
+const lightboxVideo = document.getElementById("lightboxVideo");
+
+const closeBtn = document.querySelector(".close-lightbox");
+
+/* LIGHTBOX */
+
+cards.forEach(card => {
+
+    card.addEventListener("click", () => {
+
+        const file = card.dataset.file;
+
+        const type = card.dataset.type;
+
+        lightboxImage.style.display = "none";
+
+        lightboxVideo.style.display = "none";
+
+        lightboxImage.src = "";
+
+        lightboxVideo.src = "";
+
+        if(type === "video"){
+
+            lightboxVideo.src = file;
+
+            lightboxVideo.style.display = "block";
+
+            lightboxVideo.load();
+
+        }else{
+
+            lightboxImage.src = file;
+
+            lightboxImage.style.display = "block";
+
+        }
+
+        lightbox.classList.add("active");
+
+        document.body.style.overflow = "hidden";
+
+    });
+
+});
+
+function closeLightbox(){
+
+    lightbox.classList.remove("active");
+
+    lightboxVideo.pause();
+
+    lightboxVideo.src = "";
+
+    lightboxImage.src = "";
+
+    document.body.style.overflow = "auto";
+
+}
+
+closeBtn.addEventListener("click", closeLightbox);
+
+lightbox.addEventListener("click", function(e){
+
+    if(e.target === lightbox){
+
+        closeLightbox();
+
+    }
+
+});
+
+document.addEventListener("keydown", function(e){
+
+    if(e.key === "Escape"){
+
+        closeLightbox();
+
+    }
+
+});
+
+/* SCROLL REVEAL */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if(entry.isIntersecting){
+
+                entry.target.classList.add("show");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.15
+    });
+
+    document.querySelectorAll(".portfolio-card").forEach(card => {
+
+        observer.observe(card);
+
+    });
+
+});
+
+</script>

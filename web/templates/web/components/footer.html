@@ -1,0 +1,46 @@
+{% load static %}
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <!-- TOP -->
+    <div class="footer-top">
+
+        <img
+            src="{% static 'img/montana.png' %}"
+            alt="Montana Logo"
+            class="footer-logo"
+        >
+
+    </div>
+
+    <!-- BOTTOM -->
+    <div class="footer-bottom">
+
+        <p>
+
+            <a
+                href="{% url 'aviso_privacidad' %}"
+                target="_blank"
+                class="footer-link"
+            >
+                AVISO DE PRIVACIDAD •
+            </a>
+
+            <a
+                href="{% url 'politicas_cookies' %}"
+                target="_blank"
+                class="footer-link"
+            >
+                POLÍTICA DE COOKIES
+            </a>
+
+        </p>
+
+        <span>
+            © 2026 HECHO POR AGENCIA MONTANA
+        </span>
+
+    </div>
+
+</footer>
