@@ -403,20 +403,23 @@ body{
     background:
     linear-gradient(
         90deg,
-        #ffffff,
-        #d8b33c,
-        #ffffff
+        #ffffff 0%,
+        #d8b33c 50%,
+        #ffffff 100%
     );
+
+    background-size:200% auto;
 
     padding-bottom: 2px;
     margin-bottom: -2px;
-    
+
     /* Forzar el recorte perfecto */
     background-clip: text;
     -webkit-background-clip: text;
-    
-    /* Si la línea persiste, añade esto para "tapar" el residuo con el fondo del sitio */
-    border-bottom: 2px solid #020202; 
+    -webkit-text-fill-color:transparent;
+    color:transparent;
+
+    animation:shine 5s linear infinite;
 }
 
 
@@ -1016,7 +1019,7 @@ body {
 
     width:max-content;
 
-    animation: scrollBrands 10s linear infinite;
+    animation: scrollBrands 38s linear infinite;
 
 }
 
@@ -2620,4 +2623,365 @@ html{
 .footer-link:hover {
     color: #c9a24b; /* dorado elegante tipo agencia */
     letter-spacing: 0.5px;
+}
+
+/* =================================================================
+   PROFESSIONAL ENHANCEMENTS
+   Mejoras de diseño y animaciones (mismos colores y tipografía)
+================================================================= */
+
+:root{
+    --gold:#d8b33c;
+    --cyan:#00bfff;
+    --ease-out-expo:cubic-bezier(.16,1,.3,1);
+    --ease-smooth:cubic-bezier(.22,.61,.36,1);
+}
+
+*{
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+}
+
+/* Selección de texto en dorado de marca */
+::selection{
+    background:rgba(216,179,60,.85);
+    color:#000;
+}
+
+/* Scrollbar sutil y profesional */
+::-webkit-scrollbar{ width:10px; }
+::-webkit-scrollbar-track{ background:#050505; }
+::-webkit-scrollbar-thumb{
+    background:linear-gradient(#3a3a3a,#1a1a1a);
+    border-radius:20px;
+    border:2px solid #050505;
+}
+::-webkit-scrollbar-thumb:hover{ background:var(--gold); }
+
+/* =========================
+   NAVBAR
+========================= */
+
+nav{
+    transition:background .5s var(--ease-smooth), padding .5s var(--ease-smooth), box-shadow .5s var(--ease-smooth);
+}
+
+nav.nav-scrolled{
+    background:rgba(0,0,0,.72)!important;
+    box-shadow:0 8px 40px rgba(0,0,0,.55);
+    border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+/* Botón hamburguesa -> X animada */
+#menuBtn div{
+    transform-origin:center;
+    transition:transform .4s var(--ease-out-expo), opacity .3s ease, width .3s ease;
+}
+
+#menuBtn:hover div{ width:2.25rem; }
+
+#menuBtn.open div:nth-child(1){ transform:translateY(10px) rotate(45deg); }
+#menuBtn.open div:nth-child(2){ opacity:0; transform:scaleX(0); }
+#menuBtn.open div:nth-child(3){ transform:translateY(-10px) rotate(-45deg); }
+
+/* Enlaces del menú con subrayado animado */
+.menu-link{
+    position:relative;
+    padding-bottom:4px;
+    transition:color .35s ease, letter-spacing .35s ease;
+}
+
+.menu-link::after{
+    content:'';
+    position:absolute;
+    left:0; bottom:0;
+    width:0; height:2px;
+    background:var(--cyan);
+    border-radius:2px;
+    transition:width .4s var(--ease-out-expo);
+}
+
+.menu-link:hover{ letter-spacing:.5px; }
+.menu-link:hover::after{ width:100%; }
+
+/* =========================
+   PORTAFOLIO
+========================= */
+
+.portfolio-section{
+    padding:110px 0;
+}
+
+.portfolio-header span{
+    position:relative;
+    display:inline-block;
+    padding:0 14px;
+}
+.portfolio-header span::before,
+.portfolio-header span::after{
+    content:'';
+    position:absolute;
+    top:50%;
+    width:28px; height:1px;
+    background:linear-gradient(90deg,transparent,var(--gold));
+}
+.portfolio-header span::before{ right:100%; transform:scaleX(-1); }
+.portfolio-header span::after{ left:100%; }
+
+.portfolio-header p{
+    max-width:520px;
+    margin-left:auto;
+    margin-right:auto;
+    line-height:1.6;
+}
+
+/* Card premium: transición y sombra refinadas */
+.portfolio-card{
+    border:1px solid rgba(255,255,255,.06);
+    transition:transform .6s var(--ease-out-expo), box-shadow .6s var(--ease-out-expo), border-color .6s ease;
+    will-change:transform;
+}
+
+.portfolio-card:hover{
+    transform:translateY(-12px);
+    border-color:rgba(216,179,60,.35);
+    box-shadow:
+        0 30px 60px -20px rgba(0,0,0,.8),
+        0 0 40px -10px rgba(216,179,60,.25);
+}
+
+.portfolio-card img,
+.portfolio-card video{
+    transition:transform .9s var(--ease-out-expo), filter .6s ease;
+}
+
+.portfolio-card:hover img,
+.portfolio-card:hover video{
+    transform:scale(1.08);
+    filter:saturate(1.08);
+}
+
+/* Contenido: sube ligeramente en hover */
+.portfolio-content{
+    transform:translateY(8px);
+    transition:transform .6s var(--ease-out-expo);
+}
+.portfolio-card:hover .portfolio-content{ transform:translateY(0); }
+
+.portfolio-content span{
+    display:inline-block;
+    padding:5px 12px;
+    border:1px solid rgba(216,179,60,.4);
+    border-radius:100px;
+    background:rgba(216,179,60,.08);
+    backdrop-filter:blur(6px);
+    text-transform:uppercase;
+    font-size:11px!important;
+    letter-spacing:1.5px;
+}
+
+.bottom-content h3{
+    transition:color .4s ease;
+}
+
+/* Reveal escalonado (stagger) para las cards */
+.portfolio-card.show{ animation:fadeUpPro .9s var(--ease-out-expo) both; }
+.portfolio-grid .portfolio-card:nth-child(1).show{ animation-delay:.05s; }
+.portfolio-grid .portfolio-card:nth-child(2).show{ animation-delay:.15s; }
+.portfolio-grid .portfolio-card:nth-child(3).show{ animation-delay:.25s; }
+.portfolio-grid .portfolio-card:nth-child(4).show{ animation-delay:.10s; }
+.portfolio-grid .portfolio-card:nth-child(5).show{ animation-delay:.20s; }
+.portfolio-grid .portfolio-card:nth-child(6).show{ animation-delay:.30s; }
+
+@keyframes fadeUpPro{
+    from{ opacity:0; transform:translateY(60px) scale(.97); }
+    to{ opacity:1; transform:translateY(0) scale(1); }
+}
+
+/* Botón VER MÁS con brillo y flecha */
+.portfolio-btn a{
+    position:relative;
+    overflow:hidden;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    transition:color .4s ease, background .4s ease, box-shadow .4s ease, transform .4s var(--ease-out-expo);
+}
+.portfolio-btn a::after{
+    content:'→';
+    font-size:18px;
+    transition:transform .4s var(--ease-out-expo);
+}
+.portfolio-btn a:hover{
+    transform:translateY(-3px);
+    box-shadow:0 15px 35px -12px rgba(216,179,60,.6);
+}
+.portfolio-btn a:hover::after{ transform:translateX(5px); }
+
+/* =========================
+   SERVICIOS
+========================= */
+
+.service-card{
+    transition:
+        opacity .9s var(--ease-out-expo),
+        transform .9s var(--ease-out-expo),
+        box-shadow .6s var(--ease-out-expo),
+        border-color .6s ease;
+}
+
+.service-card:hover{
+    transform:translateY(-14px) scale(1.008);
+    border-color:rgba(255,255,255,.16);
+    box-shadow:0 40px 80px -30px rgba(0,0,0,.9);
+}
+
+.service-icon{
+    transition:transform .5s var(--ease-out-expo), box-shadow .5s ease, background .5s ease;
+}
+.service-card:hover .service-icon{
+    transform:translateY(-4px) scale(1.06);
+}
+.service-card:hover .service-icon{
+    box-shadow:0 0 30px -6px currentColor;
+}
+
+.service-list li{
+    transition:transform .4s var(--ease-out-expo), color .3s ease;
+}
+.service-card:hover .service-list li{ transform:translateX(6px); }
+.service-card:hover .service-list li:nth-child(2){ transition-delay:.05s; }
+.service-card:hover .service-list li:nth-child(3){ transition-delay:.1s; }
+
+/* =========================
+   ABOUT
+========================= */
+
+.about-row{
+    transition:
+        opacity 1s var(--ease-out-expo),
+        transform 1s var(--ease-out-expo),
+        border-color .5s ease;
+}
+.about-row:hover{
+    border-top-color:rgba(216,179,60,.35);
+}
+
+/* =========================
+   BRANDS
+========================= */
+
+.brands-section{ padding-top:100px; }
+
+.brand-item{
+    transition:transform .45s var(--ease-out-expo);
+}
+.brand-item img{
+    transition:filter .5s ease, opacity .5s ease, transform .5s var(--ease-out-expo);
+}
+
+/* Máscara lateral más limpia sobre el slider */
+.brands-slider{
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+}
+
+/* =========================
+   CTA / HERO BANNER
+========================= */
+
+.hero-content h2{
+    background:linear-gradient(90deg,#ffffff,#eaeaea);
+    -webkit-background-clip:text;
+    background-clip:text;
+}
+
+/* =========================
+   CONTACTO
+========================= */
+
+.contact-form input,
+.contact-form textarea,
+.contact-field select{
+    border:1px solid rgba(255,255,255,.06);
+    transition:border-color .35s ease, box-shadow .35s ease, background .35s ease, transform .35s var(--ease-out-expo);
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder{
+    color:#6f6f6f;
+    letter-spacing:1px;
+    font-size:12px;
+}
+
+.contact-form input:hover,
+.contact-form textarea:hover,
+.contact-field select:hover{
+    border-color:rgba(255,255,255,.16);
+    background:#161616;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus,
+.contact-field select:focus{
+    transform:translateY(-2px);
+}
+
+/* Flecha personalizada del select */
+.contact-field{ position:relative; }
+.contact-field::after{
+    content:'▾';
+    position:absolute;
+    right:20px; top:50%;
+    transform:translateY(-50%);
+    color:var(--cyan);
+    pointer-events:none;
+    font-size:14px;
+}
+
+/* Botón enviar con brillo */
+.contact-form button{
+    position:relative;
+    overflow:hidden;
+    transition:transform .4s var(--ease-out-expo), background .4s ease, color .4s ease, box-shadow .4s ease;
+}
+.contact-form button::before{
+    content:'';
+    position:absolute;
+    top:0; left:-120%;
+    width:60%; height:100%;
+    background:linear-gradient(120deg,transparent,rgba(255,255,255,.5),transparent);
+    transform:skewX(-20deg);
+    transition:left .7s var(--ease-out-expo);
+}
+.contact-form button:hover{
+    box-shadow:0 18px 40px -14px rgba(13,110,253,.7);
+}
+.contact-form button:hover::before{ left:130%; }
+
+/* Iconos sociales */
+.social-icons a{
+    transition:transform .45s var(--ease-out-expo), background .4s ease, color .4s ease, box-shadow .4s ease;
+}
+.social-icons a:hover{
+    box-shadow:0 12px 30px -10px rgba(255,255,255,.5);
+}
+
+/* =========================
+   REVEAL GENÉRICO (mejor curva)
+========================= */
+.reveal{
+    transition:opacity 1s var(--ease-out-expo), transform 1s var(--ease-out-expo);
+}
+
+/* =========================
+   ACCESIBILIDAD: reduce motion
+========================= */
+@media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+        animation-duration:.001ms!important;
+        animation-iteration-count:1!important;
+        transition-duration:.001ms!important;
+        scroll-behavior:auto!important;
+    }
 }

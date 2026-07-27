@@ -77,6 +77,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         mobileMenu.style.right = "0";
 
+        menuBtn.classList.add("open");
+
         overlay.classList.remove(
             "opacity-0",
             "pointer-events-none",
@@ -97,6 +99,8 @@ document.addEventListener("DOMContentLoaded", function () {
     function closeMenu() {
 
         mobileMenu.style.right = "-100%";
+
+        menuBtn.classList.remove("open");
 
         overlay.classList.remove(
             "opacity-100",
@@ -140,6 +144,20 @@ document.addEventListener("DOMContentLoaded", function () {
         closeMenu();
 
     });
+
+    /* NAVBAR SCROLL EFFECT */
+    const navbar = document.querySelector("nav");
+
+    function onScroll() {
+        if (window.scrollY > 40) {
+            navbar.classList.add("nav-scrolled");
+        } else {
+            navbar.classList.remove("nav-scrolled");
+        }
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
 
 });
 

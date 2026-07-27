@@ -9,6 +9,7 @@ media/
 
 # Virtual environment
 venv/
+.venv/
 .env
 
 # Static
