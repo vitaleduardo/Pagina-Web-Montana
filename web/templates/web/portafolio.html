@@ -49,6 +49,9 @@
     href="{% static 'css/portafolio-full.css' %}"
     >
 
+    <!-- PREMIUM MOTION -->
+    <link rel="stylesheet" href="{% static 'css/motion.css' %}">
+
 
 
 </head>
@@ -60,6 +63,14 @@
 
 {% include "web/components/navbar.html" %}
 {% include "web/components/portafolio_full.html" %}
+
+
+<!-- PREMIUM MOTION LIBS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+
+<script src="{% static 'js/motion.js' %}"></script>
 
 
 

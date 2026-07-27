@@ -1,0 +1,147 @@
+/* =====================================================================
+   MONTANA — PREMIUM MOTION (estilos de apoyo)
+   Cursor personalizado, máscaras de reveal, ripple y luces ambientales.
+   Portable: se carga en todas las páginas. Respeta reduce-motion.
+   No modifica colores ni tipografías de marca.
+===================================================================== */
+
+/* ---------------------------------------------------------------
+   1. CURSOR PERSONALIZADO
+   Punto dorado + anillo con easing. Solo en punteros finos.
+--------------------------------------------------------------- */
+@media (hover: hover) and (pointer: fine) {
+
+    html.mt-cursor-on,
+    html.mt-cursor-on a,
+    html.mt-cursor-on button,
+    html.mt-cursor-on .portfolio-card,
+    html.mt-cursor-on .service-card {
+        cursor: none;
+    }
+
+    /* Mantener cursor de texto donde se escribe */
+    html.mt-cursor-on input,
+    html.mt-cursor-on textarea,
+    html.mt-cursor-on select,
+    html.mt-cursor-on [contenteditable] {
+        cursor: text;
+    }
+}
+
+.mt-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 100000;
+    will-change: transform;
+    border-radius: 50%;
+}
+
+.mt-cursor-dot {
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    background: #d8b33c;
+}
+
+.mt-cursor-ring {
+    width: 38px;
+    height: 38px;
+    margin: -19px 0 0 -19px;
+    border: 1px solid rgba(216, 179, 60, 0.55);
+    transition:
+        width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        height 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        margin 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        background 0.35s ease,
+        border-color 0.35s ease;
+}
+
+.mt-cursor-ring.is-hover {
+    width: 66px;
+    height: 66px;
+    margin: -33px 0 0 -33px;
+    background: rgba(216, 179, 60, 0.08);
+    border-color: rgba(216, 179, 60, 0.9);
+}
+
+/* ---------------------------------------------------------------
+   2. MÁSCARA DE REVEAL PARA TÍTULOS
+   Envuelve el título; el texto sube desde detrás sin cortar el
+   degradado dorado del branding.
+--------------------------------------------------------------- */
+.mt-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em; /* espacio para descendentes (g, y) */
+}
+
+/* ---------------------------------------------------------------
+   3. RIPPLE ELEGANTE
+--------------------------------------------------------------- */
+.mt-ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.28);
+    transform: scale(0);
+    animation: mt-ripple 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+    z-index: 5;
+}
+
+@keyframes mt-ripple {
+    to {
+        transform: scale(2.4);
+        opacity: 0;
+    }
+}
+
+/* ---------------------------------------------------------------
+   4. LUCES AMBIENTALES (hero)
+   Gradientes lentos y casi imperceptibles detrás del logo.
+--------------------------------------------------------------- */
+.hero-section {
+    position: relative;
+}
+
+.hero-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(520px circle at 32% 38%, rgba(216, 179, 60, 0.10), transparent 60%),
+        radial-gradient(560px circle at 70% 66%, rgba(0, 191, 255, 0.08), transparent 60%);
+    animation: mt-ambient 16s ease-in-out infinite alternate;
+}
+
+.hero-section .logo-video,
+.hero-section > *:not(::before) {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes mt-ambient {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 0.85;
+    }
+    100% {
+        transform: translate3d(0, -2.5%, 0) scale(1.06);
+        opacity: 1;
+    }
+}
+
+/* ---------------------------------------------------------------
+   5. ACCESIBILIDAD
+--------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .hero-section::before {
+        animation: none;
+    }
+    .mt-mask {
+        overflow: visible;
+    }
+}
